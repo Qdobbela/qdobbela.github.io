@@ -30,7 +30,9 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem 4rem;align-items:end;padding-block:clamp(2.5rem,7vw,6rem) clamp(3rem,6vw,5rem)}
 .hero h1{font-size:clamp(2.6rem,6.1vw,5.25rem);font-stretch:120%;line-height:.98;letter-spacing:-.03em}
-.hero-text p{font-size:1.3rem;line-height:1.45;max-width:32rem;margin:1.75rem 0 2rem}
+.intro{display:flex;gap:1.25rem;align-items:center;margin:1.75rem 0 2rem;max-width:37rem}
+.intro img{width:6.5rem;height:6.5rem;flex:none}
+.intro p{font-size:1.25rem;line-height:1.45;margin:0}
 
 .demo{background:var(--aubergine);color:var(--wit);padding:clamp(1.25rem,2.4vw,2rem);align-self:stretch;display:flex;flex-direction:column;min-width:0}
 .demo :focus-visible{outline-color:var(--geel)}
@@ -55,18 +57,18 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .total output{font-weight:800;font-size:1.5rem;text-align:right}
 .runners{display:grid;gap:.5rem}
 .runner{display:flex;justify-content:space-between;align-items:center;border:0;border-radius:4px;padding:.8rem 1rem;text-align:left;font-weight:800;background:linear-gradient(var(--geel),var(--geel)) no-repeat 0/var(--deel,0%) 100% var(--lila);transition:background-size .3s}
-.panel label{font-size:1rem}
-.panel textarea,.panel select{border:2px solid var(--aubergine);border-radius:4px;background:var(--wit);padding:.5rem .7rem}
-.panel textarea{width:100%;font-size:1rem;margin:.3rem 0 .75rem;resize:vertical}
-.inline{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
-.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}
-.groups p{background:var(--lila);margin:0;padding:.6rem .8rem;font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+.checks li{padding:0}
+.checks label{display:flex;align-items:center;gap:.9rem;width:100%;padding:.8rem 0;cursor:pointer}
+.checks input{width:1.4rem;height:1.4rem;accent-color:var(--aubergine);margin:0}
 
 .work{padding-block:clamp(4rem,9vw,8rem)}
-.project{display:grid;grid-template-columns:1.55fr 1fr;gap:2rem 4rem;align-items:end;margin-top:clamp(3rem,6vw,5rem)}
+.project{display:grid;grid-template-columns:1.55fr 1fr;gap:2rem 4rem;align-items:center;margin-top:clamp(3rem,6vw,5rem)}
 .project>*{min-width:0}
 .project h3{font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:1rem}
 .project p:last-child{margin:0;font-weight:800}
+.note{display:block;font-weight:400;font-size:1rem;color:var(--grijs);margin-top:.5rem}
+.lead{font-size:1.3rem;line-height:1.4}
+.work>.lead{margin:1.25rem 0 0}
 .shot{display:block;border:2px solid var(--aubergine)}
 .flip{grid-template-columns:1fr 1.55fr}
 .flip>div{order:-1}
@@ -78,13 +80,18 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .ask li{font-size:clamp(1.3rem,2.5vw,1.9rem);line-height:1.25;padding:1rem 0;border-top:1px solid #7a5788}
 .ask li:first-child{border:0;padding-top:.4rem}
 
-.how{padding-block:clamp(4rem,9vw,8rem)}
-.how dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 3rem;margin:3rem 0 0}
-.how dt{font-weight:800;font-size:1.35rem;line-height:1.2;margin-bottom:.6rem}
-.how dd{margin:0}
+.tarief{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 4rem;padding-block:clamp(4rem,9vw,8rem)}
+.tarief h2{font-size:clamp(2.6rem,6.4vw,5rem);letter-spacing:-.03em}
+.tarief p:last-child{margin:0}
 
-.about{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;border-top:2px solid var(--aubergine);padding-block:clamp(3rem,6vw,5rem) clamp(4rem,9vw,8rem)}
-.about p{font-size:1.25rem}
+.about{background:var(--geel)}
+.about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem 5rem;align-items:end}
+.about-grid>*{min-width:0}
+.about img{align-self:end;padding-top:3rem;width:100%}
+.about-grid>div{padding-block:clamp(3rem,7vw,6rem);align-self:center}
+.about h2{margin-bottom:1.5rem}
+.about p{font-size:1.2rem}
+.about .button{margin-top:.75rem}
 
 .contact{background:var(--lila);padding-block:clamp(4rem,8vw,7rem)}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem}
@@ -97,10 +104,14 @@ form input,form textarea{width:100%;border:2px solid var(--aubergine);border-rad
 form textarea{resize:vertical;margin-bottom:.4rem}
 ::placeholder{color:var(--grijs);opacity:1}
 .error{min-height:1.6rem;margin-bottom:.6rem;color:#a3123a;font-weight:800}
+.fallback{margin-top:1.5rem}
+#bericht-status{margin-left:.75rem}
+.sticky{display:none}
 
-footer{background:var(--geel);padding-block:2.5rem 2rem;overflow:hidden}
-.wordmark{container-type:inline-size;margin:0 0 2rem;line-height:.85}
+footer{background:var(--aubergine);color:var(--wit);padding-block:2.5rem 2rem;overflow:hidden}
+.wordmark{color:var(--geel);container-type:inline-size;margin:0 0 2rem;line-height:.85}
 .wordmark span{font-weight:800;font-stretch:125%;letter-spacing:-.04em;white-space:nowrap;font-size:12.45cqw;display:block}
+footer :focus-visible{outline-color:var(--geel)}
 .legal{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem 3rem;font-size:1rem}
 .legal p{margin:0;max-width:26rem}
 
@@ -109,9 +120,13 @@ footer{background:var(--geel);padding-block:2.5rem 2rem;overflow:hidden}
 .page h2{font-size:1.4rem;margin:2rem 0 .5rem}
 
 @media (max-width:56rem){
-  .hero,.project,.flip,.ask-grid,.about,.contact-grid{grid-template-columns:1fr}
+  .hero,.project,.flip,.ask-grid,.tarief,.about-grid,.contact-grid{grid-template-columns:1fr}
   .flip>div{order:0}
-  .how dl{grid-template-columns:1fr}
+  .about-grid>div{padding-bottom:0;order:-1}
+  .about img{max-width:26rem;margin-inline:auto;padding-top:1rem}
+  .phone{padding-block:1.5rem}
+  .phone img{width:12rem}
+  .sticky:not([hidden]){display:block;position:fixed;left:1.25rem;right:1.25rem;bottom:calc(1rem + env(safe-area-inset-bottom));text-align:center;z-index:1;border:2px solid var(--wit)}
   .legal{grid-template-columns:1fr}
 }
 @media (max-width:34rem){
@@ -122,6 +137,8 @@ footer{background:var(--geel);padding-block:2.5rem 2rem;overflow:hidden}
   .rows li{flex-wrap:wrap;gap:.25rem .5rem}
   .rows .name{flex:1 0 100%}
   .rows .price{margin-right:auto}
-  #quiz-lijst .name{flex:1}
+  .intro{align-items:flex-start;gap:1rem}
+  .intro img{width:5rem;height:5rem}
+  .intro p{font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.runner{transition:none}}

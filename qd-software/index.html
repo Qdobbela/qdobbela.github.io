@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QD SOFTWARE, kleine websites en apps met een gratis demo vooraf</title>
-<meta name="description" content="Quinten Dobbelaere uit Gent maakt websites, apps en handige tools voor een lage prijs. Je krijgt eerst een gratis demo van je idee.">
+<title>QD SOFTWARE, software voor kleine organisaties</title>
+<meta name="description" content="Quinten Dobbelaere uit Gent. Websites, apps en handige tools voor verenigingen, scholen en kleine zaken, vanaf € 35 per uur. Je krijgt eerst een gratis demo.">
 <link rel="canonical" href="https://qdobbela.github.io/qd-software/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:title" content="Vraag maar. Je krijgt eerst een gratis demo.">
-<meta property="og:description" content="Websites, apps en handige tools voor een lage prijs, door Quinten Dobbelaere uit Gent.">
+<meta property="og:description" content="Websites, apps en handige tools voor verenigingen, scholen en kleine zaken, vanaf € 35 per uur. Je krijgt eerst een gratis demo.">
 <meta property="og:url" content="https://qdobbela.github.io/qd-software/">
 <meta property="og:image" content="https://qdobbela.github.io/qd-software/img/og.png">
 <meta name="theme-color" content="#ffc72c">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="script.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -26,7 +26,7 @@
   <a class="brand" href="./">QD SOFTWARE</a>
   <nav aria-label="Hoofdmenu">
     <a href="#werk">Werk</a>
-    <a href="#aanpak">Aanpak</a>
+    <a href="#prijs">Prijs</a>
     <a href="#over">Over mij</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -36,23 +36,31 @@
 <section class="wrap hero">
   <div class="hero-text">
     <h1>Vraag maar. Je krijgt eerst een gratis demo.</h1>
-    <p>Ik ben Quinten, softwareontwikkelaar in Gent. Ik maak websites, apps en handige tools op maat, voor een lage prijs.</p>
+    <div class="intro">
+      <img src="img/quinten-klein.webp" width="240" height="240" alt="">
+      <p>Ik ben Quinten, softwareontwikkelaar in Gent. Ik maak websites, apps en handige tools voor kleine organisaties, vanaf €&nbsp;35 per uur.</p>
+    </div>
     <a class="button" href="#contact">Vraag je demo</a>
   </div>
 
   <div class="demo">
     <p class="demo-intro" id="demo-label">Probeer er alvast een. Ik zoek iets voor</p>
     <div class="tabs" role="tablist" aria-labelledby="demo-label">
-      <button role="tab" id="t-friet" aria-controls="p-friet" aria-selected="true">mijn frituur</button>
-      <button role="tab" id="t-loop" aria-controls="p-loop" aria-selected="false" tabindex="-1">een loopwedstrijd</button>
-      <button role="tab" id="t-klas" aria-controls="p-klas" aria-selected="false" tabindex="-1">mijn klas</button>
-      <button role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">een quiz</button>
+      <button role="tab" id="t-eten" aria-controls="p-eten" aria-selected="true">ons eetfestijn</button>
+      <button role="tab" id="t-lid" aria-controls="p-lid" aria-selected="false" tabindex="-1">ons lidgeld</button>
+      <button role="tab" id="t-loop" aria-controls="p-loop" aria-selected="false" tabindex="-1">onze loopwedstrijd</button>
     </div>
 
-    <div class="panel" role="tabpanel" id="p-friet" aria-labelledby="t-friet">
-      <h2>Bestelling opnemen</h2>
-      <ul class="rows" id="friet-lijst"></ul>
-      <p class="total"><span>Totaal</span><output id="friet-totaal">€ 0,00</output></p>
+    <div class="panel" role="tabpanel" id="p-eten" aria-labelledby="t-eten">
+      <h2>Inschrijven voor zaterdag</h2>
+      <ul class="rows" id="eten-lijst"></ul>
+      <p class="total"><span id="eten-personen"></span><output id="eten-totaal"></output></p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-lid" aria-labelledby="t-lid" hidden>
+      <h2>Wie heeft al betaald?</h2>
+      <ul class="rows checks" id="lid-lijst"></ul>
+      <p class="total"><span>Nog te ontvangen</span><output id="lid-open"></output></p>
     </div>
 
     <div class="panel" role="tabpanel" id="p-loop" aria-labelledby="t-loop" hidden>
@@ -61,86 +69,73 @@
       <div class="runners" id="loop-lijst"></div>
       <p class="total"><span>Op kop</span><output id="loop-kop">Nog niemand</output></p>
     </div>
-
-    <div class="panel" role="tabpanel" id="p-klas" aria-labelledby="t-klas" hidden>
-      <h2>Groepjes maken</h2>
-      <label for="klas-namen">Namen, met een komma ertussen</label>
-      <textarea id="klas-namen" rows="2">Noor, Lars, Amira, Wout, Febe, Yusuf, Lotte, Milan</textarea>
-      <div class="inline">
-        <label for="klas-grootte">Per groep</label>
-        <select id="klas-grootte"><option>2</option><option>3</option><option selected>4</option></select>
-        <button class="small" id="klas-knop" type="button">Verdeel</button>
-      </div>
-      <div class="groups" id="klas-uit" aria-live="polite"></div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
-      <h2>Scorebord</h2>
-      <ul class="rows" id="quiz-lijst"></ul>
-      <p class="total"><span>Aan de leiding</span><output id="quiz-kop">Gelijke stand</output></p>
-    </div>
   </div>
 </section>
 </div>
 
 <section class="wrap work" id="werk">
   <h2>Dit heb ik al gemaakt</h2>
+  <p class="lead">Drie eigen projecten. Ze staan online, dus je kan ze zelf bekijken.</p>
 
   <article class="project">
-    <a class="shot" href="https://typeotter.be"><img src="img/typeotter.webp" width="1264" height="800" alt="Startpagina van TypeOtter met een otter op een boomstam"></a>
+    <a class="shot" href="https://vlot-reno.be"><img src="img/vlot.webp" width="680" height="500" alt="Een renovatieplan in Vlot, met een geschatte prijs en de werken in volgorde"></a>
     <div>
-      <h3>TypeOtter</h3>
-      <p>Een typcursus voor het Belgische AZERTY-toetsenbord, voor jongeren van 12 tot 14 jaar. Met 238 levels, spelletjes en klassen waarin de leerkracht de voortgang volgt.</p>
-      <p><a href="https://typeotter.be">Bekijk TypeOtter</a></p>
+      <h3>Vlot</h3>
+      <p>Wie een oud huis koopt, weet vaak niet wat eerst moet en wat het zal kosten. In Vlot vink je de werken aan en krijg je meteen een plan, met een volgorde en een geschatte prijs. Daarna vraag je offertes aan bij stielmannen.</p>
+      <p><a href="https://vlot-reno.be">Bekijk Vlot</a></p>
     </div>
   </article>
 
   <article class="project flip">
-    <a class="shot phone" href="https://qdobbela.github.io/Wiskunde-In-De-Stad---SLC/"><img src="img/wiskunde.webp" width="500" height="900" loading="lazy" alt="Startscherm van Wiskunde in de stad op een gsm, met een veld voor de sessiecode"></a>
+    <a class="shot" href="https://typeotter.be"><img src="img/typeotter.webp" width="1264" height="800" loading="lazy" alt="Startpagina van TypeOtter met een otter op een boomstam"></a>
     <div>
-      <h3>Wiskunde in de stad</h3>
-      <p>Een wiskundewandeling door Gent. Leerlingen lossen in groep vragen op met hun gsm, en een vraag gaat pas open als ze op de juiste plek staan. De leerkracht volgt elke groep op een kaart.</p>
-      <p><a href="https://qdobbela.github.io/Wiskunde-In-De-Stad---SLC/">Bekijk Wiskunde in de stad</a></p>
+      <h3>TypeOtter</h3>
+      <p>Leren typen lukt pas als de cursus klopt met het toetsenbord dat voor je ligt. TypeOtter is gemaakt voor Belgisch AZERTY. Jongeren oefenen met lessen en spelletjes, en de leerkracht ziet per leerling hoe het gaat.</p>
+      <p><a href="https://typeotter.be">Bekijk TypeOtter</a></p>
     </div>
   </article>
 
   <article class="project">
-    <a class="shot" href="https://qdobbela.github.io/pypress/"><img src="img/pypress.webp" width="1280" height="800" loading="lazy" alt="Spelscherm van PyPress: een figuurtje in een magazijn naast een printerwinkel"></a>
+    <a class="shot phone" href="https://qdobbela.github.io/Wiskunde-In-De-Stad---SLC/"><img src="img/wiskunde.webp" width="585" height="1266" loading="lazy" alt="Een vraag over het Belfort in Wiskunde in de stad, op een gsm"></a>
     <div>
-      <h3>PyPress</h3>
-      <p>Een spel in je browser waarin je printers programmeert in Python, en zo leert programmeren. Nog in ontwikkeling, maar je kan het al spelen op een computer.</p>
-      <p><a href="https://qdobbela.github.io/pypress/">Speel PyPress</a></p>
+      <h3>Wiskunde in de stad</h3>
+      <p>Op uitstap wil je weten waar je leerlingen zijn, en of ze echt meedoen. In deze wandeling door Gent gaat een vraag pas open als de groep op de juiste plek staat. De leerkracht volgt elke groep op een kaart.</p>
+      <p><a href="https://qdobbela.github.io/Wiskunde-In-De-Stad---SLC/">Bekijk Wiskunde in de stad</a><span class="note">Om mee te spelen heb je een code van een leerkracht nodig.</span></p>
     </div>
   </article>
 </section>
 
 <section class="ask">
   <div class="wrap ask-grid">
-    <h2>Je mag alles vragen</h2>
+    <h2>Voor verenigingen, scholen en kleine zaken</h2>
     <ul>
-      <li>Een website voor je zaak of vereniging</li>
-      <li>Een tool die je Excel vol formules vervangt</li>
-      <li>Een inschrijving voor je eetfestijn</li>
-      <li>Een spel, een quiz of iets voor in de klas</li>
-      <li>Iets dat je nergens kant-en-klaar vindt</li>
+      <li>Inschrijvingen voor je eetfestijn of kamp</li>
+      <li>Een ledenlijst die beter werkt dan Excel</li>
+      <li>Een planning voor je vrijwilligers</li>
+      <li>Een website die je zelf kan aanpassen</li>
+      <li>Iets anders? Vraag het gewoon</li>
     </ul>
   </div>
 </section>
 
-<section class="wrap how" id="aanpak">
-  <h2>Eerst zien, dan beslissen</h2>
-  <dl>
-    <div><dt>Je vertelt wat je zoekt</dt><dd>Een paar zinnen in een mail volstaan. Je hoeft niets van techniek te kennen.</dd></div>
-    <div><dt>Ik maak een gratis demo</dt><dd>Geen tekening, maar een eerste versie waar je zelf op kan klikken. Zo zie je meteen of we hetzelfde bedoelen.</dd></div>
-    <div><dt>Jij kiest of we verdergaan</dt><dd>Bevalt de demo, dan krijg je een prijs voor het geheel en beslis jij. Zo niet, dan stopt het daar en betaal je niets.</dd></div>
-  </dl>
+<section class="wrap tarief" id="prijs">
+  <h2>Vanaf €&nbsp;35 per uur</h2>
+  <div>
+    <p class="lead">Tien uur werk kost dus €&nbsp;350. Er komt geen btw bij.</p>
+    <p>Eerst maak ik een gratis demo van het belangrijkste deel van je idee, meestal één scherm dat echt werkt. Zo zie je meteen of we hetzelfde bedoelen.</p>
+    <p>Wil je verder, dan krijg je vooraf een schatting van de uren. Wil je niet verder, dan betaal je niets.</p>
+  </div>
 </section>
 
-<section class="wrap about" id="over">
-  <h2>Je praat met de persoon die het bouwt</h2>
-  <div>
-    <p>Ik ben Quinten Dobbelaere. Ik studeerde toegepaste informatica en geef les in het secundair onderwijs. Daarnaast maak ik software, onder de naam QD SOFTWARE.</p>
-    <p>Dat doe ik in bijberoep, omdat ik het graag doe. Daarom kies ik voor kleine, leuke projecten en houd ik de prijs laag.</p>
+<section class="about" id="over">
+  <div class="wrap about-grid">
+    <img src="img/quinten.webp" width="900" height="1114" loading="lazy" alt="Quinten Dobbelaere">
+    <div>
+      <h2>Je praat met de persoon die het bouwt</h2>
+      <p>Ik ben Quinten Dobbelaere. Ik studeerde toegepaste informatica en geef les in het secundair onderwijs. Moeilijke dingen helder uitleggen is dus mijn dagelijks werk.</p>
+      <p>In bijberoep maak ik software voor organisaties die geen eigen IT-dienst hebben. Je mailt met mij, ik maak je demo en ik schrijf de code.</p>
+      <a class="button" href="#contact">Vraag je demo</a>
+    </div>
   </div>
 </section>
 
@@ -157,13 +152,20 @@
       <label for="naam">Je naam</label>
       <input id="naam" name="naam" autocomplete="name">
       <label for="idee">Je idee</label>
-      <textarea id="idee" name="idee" rows="5" aria-describedby="idee-fout" placeholder="Ik zoek een website voor onze toneelvereniging, met een pagina om kaarten te reserveren."></textarea>
+      <textarea id="idee" name="idee" rows="5" aria-describedby="idee-fout" placeholder="Wij zijn een toneelvereniging en zoeken een pagina waar mensen kaarten kunnen reserveren."></textarea>
       <p class="error" id="idee-fout" role="alert"></p>
       <button class="button" type="submit">Mail je idee</button>
+      <div class="fallback" id="vangnet" hidden>
+        <p>Ging er geen mailprogramma open? Kopieer je bericht en mail het naar quinten.dobbelaere@gmail.com.</p>
+        <button class="small" id="kopieer-bericht" type="button">Kopieer bericht</button>
+        <span id="bericht-status" role="status"></span>
+      </div>
     </form>
   </div>
 </section>
 </main>
+
+<a class="button sticky" id="vast" href="#contact" hidden>Vraag je demo</a>
 
 <footer>
   <div class="wrap">

@@ -55,12 +55,35 @@ function rij(lijst, naam, prijs, start, bijWijziging) {
   return { naam, prijs, get aantal() { return aantal; } };
 }
 
-// Frituur
-const friet = [];
-const telFriet = () => { $("friet-totaal").textContent = euro.format(friet.reduce((s, r) => s + r.aantal * r.prijs, 0)); };
-[["Kleine friet", 3.2, 1], ["Grote friet", 4, 0], ["Stoofvleessaus", 2.8, 1], ["Bicky", 4.5, 0]]
-  .forEach(([n, p, a]) => friet.push(rij($("friet-lijst"), n, p, a, telFriet)));
-telFriet();
+// Eetfestijn
+const eten = [];
+const telEten = () => {
+  const n = eten.reduce((som, r) => som + r.aantal, 0);
+  $("eten-personen").textContent = n === 1 ? "1 persoon" : `${n} personen`;
+  $("eten-totaal").textContent = euro.format(eten.reduce((som, r) => som + r.aantal * r.prijs, 0));
+};
+[["Spaghetti", 14, 2], ["Spaghetti veggie", 13, 1], ["Kinderportie", 8, 2]]
+  .forEach(([n, p, a]) => eten.push(rij($("eten-lijst"), n, p, a, telEten)));
+telEten();
+
+// Lidgeld
+const LIDGELD = 45;
+const leden = [["Noor Claes", true], ["Yusuf Demir", false], ["Lotte Maes", true], ["Wout Peeters", false]].map(([naam, betaald]) => {
+  const li = document.createElement("li");
+  const label = document.createElement("label");
+  const vak = document.createElement("input");
+  vak.type = "checkbox";
+  vak.checked = betaald;
+  vak.addEventListener("change", telLeden);
+  label.append(vak, naam);
+  li.append(label);
+  $("lid-lijst").append(li);
+  return vak;
+});
+function telLeden() {
+  $("lid-open").textContent = euro.format(leden.filter((v) => !v.checked).length * LIDGELD);
+}
+telLeden();
 
 // Wie staat op kop
 function kop(lijst, leeg) {
@@ -92,37 +115,9 @@ const ploegen = ["De Sprinters", "Team Turbo", "Slakkengang"].map((naam) => {
   return ploeg;
 });
 
-// Groepjes
-function verdeel() {
-  const namen = $("klas-namen").value.split(/[,\n]/).map((n) => n.trim()).filter(Boolean);
-  for (let i = namen.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [namen[i], namen[j]] = [namen[j], namen[i]];
-  }
-  const uit = $("klas-uit");
-  uit.replaceChildren();
-  if (!namen.length) { uit.textContent = "Vul eerst een paar namen in."; return; }
-  const aantal = Math.ceil(namen.length / Number($("klas-grootte").value));
-  const groepen = Array.from({ length: aantal }, () => []);
-  namen.forEach((n, i) => groepen[i % aantal].push(n));
-  groepen.forEach((g) => {
-    const p = document.createElement("p");
-    p.textContent = g.join(", ");
-    uit.append(p);
-  });
-}
-$("klas-knop").addEventListener("click", verdeel);
-verdeel();
-
-// Quiz
-const quiz = [];
-const telQuiz = () => { $("quiz-kop").textContent = kop(quiz, "Nog niemand"); };
-[["De Slimste Mussen", 7], ["Tafel 4", 5], ["Geen Idee", 6]]
-  .forEach(([n, a]) => quiz.push(rij($("quiz-lijst"), n, 0, a, telQuiz)));
-telQuiz();
-
 // Contact: opent het mailprogramma, er gaat niets naar een server
 const adres = "quinten.dobbelaere@gmail.com";
+let bericht = "";
 $("vraag").addEventListener("submit", (e) => {
   e.preventDefault();
   const idee = $("idee").value.trim();
@@ -131,14 +126,25 @@ $("vraag").addEventListener("submit", (e) => {
   $("idee").setAttribute("aria-invalid", !idee);
   if (!idee) { $("idee").focus(); return; }
   const onderwerp = naam ? `Gratis demo voor ${naam}` : "Vraag voor een gratis demo";
-  const tekst = `Dag Quinten,\n\n${idee}\n\n${naam}`.trim();
-  location.href = `mailto:${adres}?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(tekst.replace(/\n/g, "\r\n"))}`;
+  bericht = `Dag Quinten,\n\n${idee}\n\n${naam}`.trim();
+  $("vangnet").hidden = false;
+  location.href = `mailto:${adres}?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(bericht.replace(/\n/g, "\r\n"))}`;
 });
-$("kopieer").addEventListener("click", async () => {
+async function kopieer(tekst, status) {
   try {
-    await navigator.clipboard.writeText(adres);
-    $("kopieer-status").textContent = "Gekopieerd.";
+    await navigator.clipboard.writeText(tekst);
+    $(status).textContent = "Gekopieerd.";
   } catch {
-    $("kopieer-status").textContent = "Kopiëren lukt niet, selecteer het adres hierboven.";
+    $(status).textContent = "Kopiëren lukt niet. Selecteer de tekst zelf.";
   }
+}
+$("kopieer").addEventListener("click", () => kopieer(adres, "kopieer-status"));
+$("kopieer-bericht").addEventListener("click", () => kopieer(bericht, "bericht-status"));
+
+// Vaste knop op gsm: na de hero, niet bij het contactformulier of de footer
+const uit = new Set();
+const kijker = new IntersectionObserver((items) => {
+  items.forEach((item) => uit[item.isIntersecting ? "add" : "delete"](item.target));
+  $("vast").hidden = uit.size > 0;
 });
+[document.querySelector(".top"), $("over"), $("contact"), document.querySelector("footer")].forEach((el) => kijker.observe(el));
