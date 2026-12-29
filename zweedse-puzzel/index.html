@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zweedse puzzel</title>
+<meta name="description" content="Vul de Zweedse puzzel in op je telefoon, tablet of computer.">
+<meta name="theme-color" content="#22303f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2322303f'/%3E%3Cpath d='M4 4h11v11H4z' fill='%23ffd447'/%3E%3Cpath d='M17 4h11v11H17zM4 17h11v11H4zM17 17h11v11H17z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#22303f;--clue:#ffefb9;--gold:#ffd447;--blue:#c7d9e6;--word:#d8f0df;--cur:#74cf95}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#eef2f5;display:flex;flex-direction:column;height:100dvh}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left));background:var(--ink);color:#fff;flex:none}
+h1{font-size:1.1rem;margin:0;flex:1;white-space:nowrap}
+header button{min-height:40px;padding:0 12px;border-radius:8px;background:#3a4b5d;font-size:.9rem;font-weight:600;white-space:nowrap}
+header button:hover{background:#4a5d71}
+#wis.zeker{background:#c0392b}
+#vlak{flex:1;overflow:auto;padding:10px;min-height:0;scroll-padding:70px}
+#rooster{container-type:inline-size;width:100%;max-width:900px;margin:0 auto}
+#rooster.groot{width:210%;max-width:none}
+#g{--u:calc(100cqw / 11);display:grid;grid-template-columns:repeat(11,1fr);background:var(--ink);gap:max(1px,calc(var(--u)*.02));padding:max(2px,calc(var(--u)*.03));user-select:none;-webkit-user-select:none}
+#g>*{aspect-ratio:1;min-width:0;min-height:0;position:relative;overflow:hidden}
+.leeg{background:var(--blue)}
+.o{display:flex;flex-direction:column;gap:max(1px,calc(var(--u)*.02))}
+.o button{flex:1 1 0;min-height:0;width:100%;background:var(--clue);font-weight:650;font-size:calc(var(--u)*.142);line-height:1.18;text-align:center;white-space:pre-line;overflow:hidden}
+.o button.klein{font-size:calc(var(--u)*.122);line-height:1.12}
+.o button.nr{background:var(--gold);font-size:calc(var(--u)*.44);line-height:1;font-weight:800;color:#000}
+.o button.aan{background:var(--cur)}
+.v{background:#fff;font-weight:750;font-size:calc(var(--u)*.46);line-height:1;color:#000;display:flex;align-items:center;justify-content:center;text-transform:uppercase}
+.v.woord{background:var(--word)}
+.v.cur{background:var(--cur)}
+.v svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.v span{position:relative;top:4%}
+:focus-visible{outline:3px solid #1769c2;outline-offset:-3px}
+#dok{flex:none;background:#fff;border-top:2px solid var(--ink);padding:6px 6px max(6px,env(safe-area-inset-bottom))}
+#balk{display:flex;align-items:center;gap:6px;max-width:900px;margin:0 auto}
+#balk button{width:48px;height:44px;border-radius:8px;background:#e3e9ee;font-size:1.3rem;flex:none}
+#hint{flex:1;text-align:center;font-size:1.1rem;font-weight:700;line-height:1.2;min-width:0}
+#hint small{display:block;font-weight:500;font-size:.82rem;color:#4b5b6b}
+#toetsen{display:none;max-width:620px;margin:6px auto 0}
+.rij{display:flex;gap:4px;margin-top:5px}
+.rij button{flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#e3e9ee;font-weight:650;font-size:1.1rem}
+.rij button:active{background:var(--cur)}
+.rij .del{flex:1.6 1 0}
+#zoom{display:none}
+@media (pointer:coarse){#toetsen{display:block}}
+@media (max-width:700px){#zoom{display:block}#vlak{padding:4px}}
+@media (max-width:400px){h1{font-size:.95rem}header button{padding:0 9px;font-size:.82rem}}
+@media print{header,#dok{display:none}body{display:block;height:auto;background:#fff}#vlak{overflow:visible;padding:0}#rooster,#rooster.groot{width:100%;max-width:175mm}#g *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.v.woord,.v.cur{background:#fff}.o button.aan{background:var(--clue)}.o button.nr.aan{background:var(--gold)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Zweedse puzzel</h1>
+  <button id="zoom" type="button" aria-pressed="false">Vergroot</button>
+  <button id="print" type="button">Print</button>
+  <button id="wis" type="button">Wissen</button>
+</header>
+<main id="vlak"><div id="rooster"><div id="g"></div></div></main>
+<div id="dok">
+  <div id="balk">
+    <button id="vorig" type="button" aria-label="Vorig woord">‹</button>
+    <div id="hint" aria-live="polite"></div>
+    <button id="volgend" type="button" aria-label="Volgend woord">›</button>
+  </div>
+  <div id="toetsen"></div>
+</div>
+<script>
+"use strict";
+// Deze pagina bevat bewust geen oplossing: enkel de omschrijvingen en de vorm van het rooster.
+const R=15,K=11,LEEG=["1,6","1,7","13,1","15,10"];
+// [rij, kolom, omschrijving, startrij, startkolom, richting (h = horizontaal, v = verticaal)]
+const O=[
+[1,1,"1",2,1,"h"],[1,2,"Kleintje",2,2,"v"],[1,3,"Langzame",2,3,"v"],[1,4,"Korte lach",2,4,"v"],[1,5,"6",2,5,"v"],
+[1,8,"Slang",1,9,"v"],[1,10,"Krijt",1,11,"v"],[1,10,"Biermerk",2,10,"v"],
+[2,7,"Zucht",3,7,"v"],[2,8,"Groot-\nouder",2,9,"h"],[2,8,"9",3,8,"v"],
+[3,1,"Schaal-\ndier",3,2,"h"],[3,6,"Vorm",3,7,"h"],
+[4,2,"Openbaar\nvervoer",4,1,"v"],[4,2,"Noord-\nEuropeaan",5,2,"v"],[4,4,"Zoogdier",4,5,"h"],[4,4,"8",5,4,"v"],
+[4,9,"Europees\nkampioen-\nschap",4,10,"h"],[4,9,"Knel",5,9,"v"],
+[5,6,"Europese\ntaal",5,7,"h"],[5,11,"België\n(afk.)",6,11,"v"],
+[6,1,"Plant-\naardig",5,1,"h"],[6,1,"Sperma",6,2,"h"],[6,7,"Neon\n(symb.)",6,8,"h"],[6,7,"Zoogdier",7,7,"v"],[6,10,"7",7,10,"v"],
+[7,1,"Over-\ndreven",8,1,"v"],[7,3,"Tovenaars-\nland",7,4,"h"],[7,6,"Zangeres",7,7,"h"],
+[8,2,"4",9,2,"v"],[8,3,"5",8,4,"h"],[8,3,"Stier (Sp.)",9,3,"v"],[8,11,"Zout (Fr.)",9,11,"v"],
+[9,6,"Public\nrelations",9,7,"h"],[9,6,"3",10,6,"v"],[9,9,"Neder-\nlandse\nomroep",10,9,"v"],
+[10,1,"Koolstof-\nverbinding",9,1,"h"],[10,1,"Begroeting",10,2,"h"],[10,5,"Goud (Fr.)",11,5,"v"],[10,7,"10",11,7,"v"],[10,8,"Effen",11,8,"v"],[10,10,"Voetbal-\nbond",11,10,"v"],
+[11,4,"Leeghoofd",11,5,"h"],[11,4,"Asvaas",12,4,"v"],
+[12,1,"Engelse\naanspreking",11,1,"h"],[12,1,"2",12,2,"h"],[12,11,"Niet\nsociaal",13,11,"v"],
+[13,3,"Getij",14,3,"v"],[13,5,"Land in\nNoord-\nAmerika",13,6,"h"],[13,9,"Muziek-\nnoot",13,10,"h"],[13,9,"Natuurlijk\nlogaritme",14,9,"v"],
+[14,1,"Aziatische\nmunt-\neenheid",14,2,"h"],[14,1,"Zwaard",15,1,"h"],[14,5,"Aanbod\n(meerv.)",14,6,"h"],
+[15,6,"Krant",15,7,"h"]
+];
+const $=i=>document.getElementById(i),g=$("g"),SL="zweedse-puzzel-invulling";
+const omsch={};O.forEach((o,i)=>(omsch[o[0]+","+o[1]]??=[]).push(i));
+const wit=(r,k)=>r>0&&k>0&&r<=R&&k<=K&&!omsch[r+","+k]&&!LEEG.includes(r+","+k);
+const W=O.map(([r,k,t,sr,sk,d])=>{const c=[];while(wit(sr,sk)){c.push(sr+","+sk);d==="h"?sk++:sr++}
+  const nr=/^\d+$/.test(t);
+  return{c,d,nr,t:nr?"Vraag "+t:t.replace(/-\n(?=[a-z])/g,"").replace(/\n/g," ").replace("Noord- ","Noord-")}});
+let inv={};try{inv=JSON.parse(localStorage.getItem(SL))||{}}catch(e){}
+const bewaar=()=>{try{localStorage.setItem(SL,JSON.stringify(inv))}catch(e){}};
+const vak={},knop=[];
+function pijl(i){
+  const[r,k,,sr,sk,d]=O[i],n=omsch[r+","+k],y=n.length>1?(n.indexOf(i)?72:26):50;
+  let p,kop;
+  if(sr===r&&sk>k&&d==="h"){p=`M2 ${y}H16`;kop=[22,y,0]}
+  else if(sr>r&&d==="v"){p="M50 2V15";kop=[50,21,90]}
+  else if(sr>r){p="M46 1V13H58";kop=[64,13,0]}
+  else if(sr<r){p="M42 98V84H54";kop=[60,84,0]}
+  else if(sk>k){p=`M1 ${y===50?47:y}H14V${(y===50?47:y)+11}`;kop=[14,(y===50?47:y)+17,90]}
+  else{p=`M99 ${y}H86V${y+11}`;kop=[86,y+17,90]}
+  return`<path d="${p}" fill="none" stroke="#22303f" stroke-width="2.6"/><path d="M0 0L-8 -6V6Z" fill="#22303f" transform="translate(${kop[0]} ${kop[1]}) rotate(${kop[2]})"/>`;
+}
+for(let r=1;r<=R;r++)for(let k=1;k<=K;k++){
+  const id=r+","+k;let e;
+  if(omsch[id]){e=document.createElement("div");e.className="o";
+    omsch[id].forEach(i=>{const b=document.createElement("button");b.type="button";b.tabIndex=-1;b.textContent=O[i][2];
+      if(W[i].nr)b.className="nr";else if(omsch[id].length>1&&(O[i][2].split("\n").length>2||O[i][2].includes("aanspreking")))b.className="klein";
+      b.setAttribute("aria-label",W[i].t+", "+W[i].c.length+" letters");
+      b.onclick=()=>kiesWoord(i);knop[i]=b;e.append(b)})}
+  else if(wit(r,k)){e=document.createElement("button");e.type="button";e.className="v";e.tabIndex=-1;
+    const ps=O.map((o,i)=>o[3]===r&&o[4]===k?pijl(i):"").join("");
+    e.innerHTML=(ps?`<svg viewBox="0 0 100 100" aria-hidden="true">${ps}</svg>`:"")+"<span></span>";
+    e.onclick=()=>tik(id);vak[id]=e}
+  else{e=document.createElement("div");e.className="leeg"}
+  g.append(e);
+}
+let w=0,cur=W[0].c[0];
+const inWoorden=id=>W.map((x,i)=>x.c.includes(id)?i:-1).filter(i=>i>=0);
+function letter(id){const l=inv[id]||"";vak[id].lastChild.textContent=l;const[r,k]=id.split(",");vak[id].setAttribute("aria-label",`Rij ${r}, kolom ${k}: ${l||"leeg"}`)}
+function toon(scroll=true){
+  for(const id in vak){vak[id].classList.toggle("woord",W[w].c.includes(id));vak[id].classList.toggle("cur",id===cur);vak[id].tabIndex=id===cur?0:-1}
+  knop.forEach((b,i)=>b.classList.toggle("aan",i===w));
+  $("hint").textContent=W[w].t;const s=document.createElement("small");
+  s.textContent=`${W[w].c.length} letters, ${W[w].d==="h"?"horizontaal →":"verticaal ↓"}`;$("hint").append(s);
+  if(scroll){vak[cur].scrollIntoView({block:"nearest",inline:"nearest"});vak[cur].focus({preventScroll:true})}
+}
+function kiesWoord(i){w=(i+W.length)%W.length;cur=W[w].c.find(c=>!inv[c])||W[w].c[0];toon()}
+function tik(id){const m=inWoorden(id);
+  if(id===cur&&m.length>1)w=m[(m.indexOf(w)+1)%m.length];
+  else if(!m.includes(w)&&m.length)w=m.find(i=>W[i].d===W[w].d)??m[0];
+  cur=id;toon()}
+function stap(n){const c=W[w].c,j=c.indexOf(cur)+n;if(c[j])cur=c[j]}
+function typ(l){inv[cur]=l;letter(cur);bewaar();stap(1);toon()}
+function wisLetter(){if(!inv[cur])stap(-1);delete inv[cur];letter(cur);bewaar();toon()}
+function beweeg(dr,dk){let[r,k]=cur.split(",").map(Number);
+  do{r+=dr;k+=dk}while(r>0&&k>0&&r<=R&&k<=K&&!wit(r,k));
+  if(!wit(r,k))return;const id=r+","+k,m=inWoorden(id),d=dk?"h":"v";cur=id;
+  if(!m.includes(w)&&m.length)w=m.find(i=>W[i].d===d)??m[0];toon()}
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const buiten=e.target.closest&&e.target.closest("header,#dok"),P={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+  if(P){e.preventDefault();beweeg(...P)}
+  else if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();wisLetter()}
+  else if(buiten&&(e.key===" "||e.key==="Enter"||e.key==="Tab"))return;
+  else if(e.key==="Enter"){e.preventDefault();kiesWoord(w+(e.shiftKey?-1:1))}
+  else if(e.key===" "){e.preventDefault();tik(cur)}
+  else{const l=e.key.normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(/^[a-z]$/i.test(l)){e.preventDefault();typ(l.toUpperCase())}}
+});
+["AZERTYUIOP","QSDFGHJKLM","WXCVBN⌫"].forEach(s=>{const rij=document.createElement("div");rij.className="rij";
+  for(const l of s){const b=document.createElement("button");b.type="button";b.tabIndex=-1;b.textContent=l;
+    if(l==="⌫"){b.className="del";b.setAttribute("aria-label","Letter wissen");b.onclick=wisLetter}else b.onclick=()=>typ(l);rij.append(b)}
+  $("toetsen").append(rij)});
+$("vorig").onclick=()=>kiesWoord(w-1);$("volgend").onclick=()=>kiesWoord(w+1);
+$("print").onclick=()=>window.print();
+$("zoom").onclick=()=>{const a=$("rooster").classList.toggle("groot");$("zoom").textContent=a?"Verklein":"Vergroot";$("zoom").setAttribute("aria-pressed",a);toon()};
+let t;const wis=$("wis"),rust=()=>{clearTimeout(t);wis.classList.remove("zeker");wis.textContent="Wissen"};
+wis.onclick=()=>{if(!wis.classList.contains("zeker")){wis.classList.add("zeker");wis.textContent="Alles wissen?";t=setTimeout(rust,4000);return}
+  rust();inv={};bewaar();Object.keys(vak).forEach(letter);kiesWoord(0)};
+Object.keys(vak).forEach(letter);toon(false);
+</script>
+</body>
+</html>
