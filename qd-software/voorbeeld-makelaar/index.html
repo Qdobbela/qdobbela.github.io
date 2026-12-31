@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voorbeeld voor een makelaar, QD SOFTWARE</title>
+<meta name="description" content="Een werkend voorbeeld: klanten plannen zelf hun bezichtiging in, en de makelaar ziet per pand welke attesten nog ontbreken.">
+<link rel="canonical" href="https://qdobbela.github.io/qd-software/voorbeeld-makelaar/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Een werkend voorbeeld voor een immokantoor">
+<meta property="og:description" content="Klanten plannen zelf hun bezichtiging in. Jij ziet per pand welke attesten nog ontbreken.">
+<meta property="og:url" content="https://qdobbela.github.io/qd-software/voorbeeld-makelaar/">
+<meta property="og:image" content="https://qdobbela.github.io/qd-software/voorbeeld-makelaar/img/gevel.webp">
+<meta name="theme-color" content="#32123f">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script src="script.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="bar">
+  <div class="wrap bar-in">
+    <p><a href="../">QD SOFTWARE</a> Voorbeeld met verzonnen gegevens, niet voor een klant gemaakt.</p>
+    <div class="switch" role="tablist" aria-label="Kies wie je bent">
+      <button role="tab" id="t-klant" aria-controls="klant" aria-selected="true">Wat je klant ziet</button>
+      <button role="tab" id="t-kantoor" aria-controls="kantoor" aria-selected="false" tabindex="-1">Wat jij ziet<span class="badge" id="badge" hidden></span></button>
+    </div>
+  </div>
+</div>
+
+<main id="inhoud">
+<div id="klant" role="tabpanel" aria-labelledby="t-klant">
+  <section class="wrap pand">
+    <img class="cover" src="img/gevel.webp" width="1024" height="681" alt="Bakstenen rijwoning met een blauwe voordeur en een fiets tegen de gevel">
+    <div class="pand-top">
+      <div>
+        <h1>Kerkstraat 12</h1>
+        <p class="lead">Rijwoning met drie slaapkamers en een stadstuin</p>
+      </div>
+      <p class="price">€&nbsp;385.000</p>
+    </div>
+    <div class="pand-grid">
+      <div>
+        <p>Achter de blauwe deur ligt een huis dat je meteen kan bewonen. De leefruimte heeft een visgraatparket en grote ramen. Boven zijn er drie slaapkamers en een bureau.</p>
+        <dl class="facts">
+          <div><dt>Bewoonbaar</dt><dd>148 m²</dd></div>
+          <div><dt>Grond</dt><dd>165 m²</dd></div>
+          <div><dt>Bouwjaar</dt><dd>1931</dd></div>
+          <div><dt>EPC</dt><dd>C, 262 kWh/m² per jaar</dd></div>
+        </dl>
+      </div>
+      <a class="button" href="#bezichtig">Plan je bezichtiging</a>
+    </div>
+    <div class="photos">
+      <img src="img/leefruimte.webp" loading="lazy" width="1200" height="800" alt="Leefruimte met visgraatparket en een blauwe zetel">
+      <img src="img/slaapkamer.webp" loading="lazy" width="1070" height="1067" alt="Lichte slaapkamer met een bureau aan het raam">
+    </div>
+  </section>
+
+  <section class="book" id="bezichtig">
+    <div class="wrap book-grid">
+      <h2>Wanneer kom je kijken?</h2>
+      <form id="boek" novalidate>
+        <fieldset>
+          <legend>Kies een dag</legend>
+          <div class="days" id="dagen"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Kies een uur</legend>
+          <div class="slots" id="uren"></div>
+          <p class="error" id="uur-fout" role="alert"></p>
+        </fieldset>
+        <label for="naam">Je naam</label>
+        <input id="naam" autocomplete="name" aria-describedby="naam-fout">
+        <p class="error" id="naam-fout" role="alert"></p>
+        <label for="gsm">Je gsm-nummer</label>
+        <input id="gsm" type="tel" autocomplete="tel" aria-describedby="gsm-fout">
+        <p class="error" id="gsm-fout" role="alert"></p>
+        <button class="button" type="submit">Bezichtiging vastleggen</button>
+        <p class="hint">Dit is een voorbeeld. Wat je invult, blijft in je browser.</p>
+      </form>
+      <div class="done" id="klaar" hidden>
+        <h3 tabindex="-1" id="klaar-titel">Je bezichtiging ligt vast</h3>
+        <p class="lead" id="klaar-tekst"></p>
+        <p>Je makelaar ziet ze nu ook.</p>
+        <div class="actions">
+          <button class="button" type="button" id="naar-kantoor">Bekijk wat de makelaar ziet</button>
+          <button class="small" type="button" id="agenda">Zet in je agenda</button>
+          <button class="small" type="button" id="annuleer">Annuleer de bezichtiging</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="kantoor" role="tabpanel" aria-labelledby="t-kantoor" hidden>
+  <section class="wrap office">
+    <h1 id="groet">Je bezichtigingen</h1>
+    <div id="afspraken"></div>
+  </section>
+  <section class="files">
+    <div class="wrap">
+      <h2>Is elk dossier volledig?</h2>
+      <div class="files-grid">
+        <div class="panden" id="panden" role="group" aria-label="Kies een pand"></div>
+        <div class="dossier">
+          <h3 id="dossier-titel"></h3>
+          <p class="lead" id="dossier-stand" role="status"></p>
+          <ul id="documenten"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Zoiets voor jouw kantoor?</h2>
+    <p class="lead">Dit is een voorbeeld. Jouw demo maak ik op maat van hoe jij werkt, en die is gratis.</p>
+    <a class="button" href="../#contact">Vraag je demo</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Foto's: gevels van <a href="https://www.flickr.com/photos/11998251@N03/6716584913">Roberto Cacho</a>, <a href="https://www.flickr.com/photos/53074617@N00/2597077753">Wolfgang Staudt</a> en <a href="https://www.flickr.com/photos/21649179@N00/2639427827">fdecomite</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, bewerkt). Interieur van Jarosław Ceborski en Gabriel Beaudry (CC0).</p>
+    <p><a href="../">QD SOFTWARE</a> <a href="../privacy.html">Privacy</a> <button class="link" type="button" id="reset">Begin opnieuw</button></p>
+  </div>
+</footer>
+</body>
+</html>
