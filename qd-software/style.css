@@ -48,7 +48,6 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .hint{color:var(--grijs);font-size:1rem;margin-bottom:.75rem}
 .rows li{display:flex;align-items:center;gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--lila)}
 .rows .name{flex:1;min-width:0}
-.rows .price{color:var(--grijs);font-size:1rem}
 .step{width:2.75rem;height:2.75rem;border:0;background:var(--lila);font-weight:800;font-size:1.3rem;line-height:1;border-radius:4px}
 .step:hover{background:var(--geel)}
 .step:disabled{opacity:.4;cursor:default;background:var(--lila)}
@@ -76,13 +75,14 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .phone img{width:15rem;border:2px solid var(--aubergine);border-radius:18px}
 
 .ask{background:var(--aubergine);color:var(--wit);padding-block:clamp(4rem,8vw,7rem)}
-.ask-grid{display:grid;grid-template-columns:1fr 1.55fr;gap:2rem 4rem}
-.ask li{font-size:clamp(1.3rem,2.5vw,1.9rem);line-height:1.25;padding:1rem 0;border-top:1px solid #7a5788}
-.ask li:first-child{border:0;padding-top:.4rem}
+.sectors{margin:clamp(2rem,4vw,3.5rem) 0 0}
+.sectors>div{display:grid;grid-template-columns:1fr 1.55fr;gap:.5rem 4rem;align-items:baseline;padding:1.5rem 0;border-top:1px solid #7a5788}
+.sectors dt{font-weight:800;font-stretch:115%;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;color:var(--geel)}
+.sectors dd{margin:0;font-size:1.3rem;line-height:1.4;max-width:36rem}
 
-.tarief{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 4rem;padding-block:clamp(4rem,9vw,8rem)}
-.tarief h2{font-size:clamp(2.6rem,6.4vw,5rem);letter-spacing:-.03em}
-.tarief p:last-child{margin:0}
+.budget{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 4rem;padding-block:clamp(4rem,9vw,8rem)}
+.budget h2{font-size:clamp(2.4rem,5.4vw,4.3rem);letter-spacing:-.03em}
+.budget p:last-child{margin:0}
 
 .about{background:var(--geel)}
 .about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem 5rem;align-items:end}
@@ -120,7 +120,7 @@ footer :focus-visible{outline-color:var(--geel)}
 .page h2{font-size:1.4rem;margin:2rem 0 .5rem}
 
 @media (max-width:56rem){
-  .hero,.project,.flip,.ask-grid,.tarief,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero,.project,.flip,.sectors>div,.budget,.about-grid,.contact-grid{grid-template-columns:1fr}
   .flip>div{order:0}
   .about-grid>div{padding-bottom:0;order:-1}
   .about img{max-width:26rem;margin-inline:auto;padding-top:1rem}
@@ -134,9 +134,6 @@ footer :focus-visible{outline-color:var(--geel)}
   nav a{font-size:1rem}
   .header{padding-block:1rem .5rem}
   .tabs button{padding-block:.55rem}
-  .rows li{flex-wrap:wrap;gap:.25rem .5rem}
-  .rows .name{flex:1 0 100%}
-  .rows .price{margin-right:auto}
   .intro{align-items:flex-start;gap:1rem}
   .intro img{width:5rem;height:5rem}
   .intro p{font-size:1.15rem}

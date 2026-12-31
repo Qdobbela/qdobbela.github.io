@@ -1,5 +1,4 @@
 const $ = (id) => document.getElementById(id);
-const euro = new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR" });
 
 // Tabs in de hero, ook met de pijltjestoetsen
 const tabs = [...document.querySelectorAll("[role=tab]")];
@@ -24,7 +23,7 @@ tabs.forEach((tab, i) => {
 });
 
 // Rij met min, aantal en plus
-function rij(lijst, naam, prijs, start, bijWijziging) {
+function rij(lijst, naam, start, bijWijziging) {
   const li = document.createElement("li");
   let aantal = start;
   const maak = (tag, klasse, tekst) => {
@@ -49,71 +48,69 @@ function rij(lijst, naam, prijs, start, bijWijziging) {
   plus.addEventListener("click", () => zet(aantal + 1));
   min.disabled = aantal === 0;
   li.append(maak("span", "name", naam));
-  if (prijs) li.append(maak("span", "price", euro.format(prijs)));
   li.append(min, teller, plus);
   lijst.append(li);
-  return { naam, prijs, get aantal() { return aantal; } };
+  return { get aantal() { return aantal; }, plus };
 }
 
-// Eetfestijn
-const eten = [];
-const telEten = () => {
-  const n = eten.reduce((som, r) => som + r.aantal, 0);
-  $("eten-personen").textContent = n === 1 ? "1 persoon" : `${n} personen`;
-  $("eten-totaal").textContent = euro.format(eten.reduce((som, r) => som + r.aantal * r.prijs, 0));
+// Restaurant
+const PLAATSEN = 40;
+const uren = [];
+const telGasten = () => {
+  const n = uren.reduce((som, r) => som + r.aantal, 0);
+  $("resto-gasten").textContent = n === 1 ? "1 gast" : `${n} gasten`;
+  $("resto-vrij").textContent = n === PLAATSEN ? "Volzet" : `Nog ${PLAATSEN - n} vrij`;
+  uren.forEach((r) => { r.plus.disabled = n >= PLAATSEN; });
 };
-[["Spaghetti", 14, 2], ["Spaghetti veggie", 13, 1], ["Kinderportie", 8, 2]]
-  .forEach(([n, p, a]) => eten.push(rij($("eten-lijst"), n, p, a, telEten)));
-telEten();
+[["18.00 uur", 8], ["19.00 uur", 16], ["20.30 uur", 11]]
+  .forEach(([uur, n]) => uren.push(rij($("resto-lijst"), uur, n, telGasten)));
+telGasten();
 
-// Lidgeld
-const LIDGELD = 45;
-const leden = [["Noor Claes", true], ["Yusuf Demir", false], ["Lotte Maes", true], ["Wout Peeters", false]].map(([naam, betaald]) => {
+// Immokantoor
+const attesten = [["EPC", true], ["Elektrische keuring", false], ["Bodemattest", true], ["Asbestattest", false]].map(([naam, binnen]) => {
   const li = document.createElement("li");
   const label = document.createElement("label");
   const vak = document.createElement("input");
   vak.type = "checkbox";
-  vak.checked = betaald;
-  vak.addEventListener("change", telLeden);
+  vak.checked = binnen;
+  vak.addEventListener("change", telAttesten);
   label.append(vak, naam);
   li.append(label);
-  $("lid-lijst").append(li);
+  $("immo-lijst").append(li);
   return vak;
 });
-function telLeden() {
-  $("lid-open").textContent = euro.format(leden.filter((v) => !v.checked).length * LIDGELD);
+function telAttesten() {
+  const open = attesten.filter((v) => !v.checked).length;
+  $("immo-open").textContent = open === 0 ? "Niets, alles is er" : open;
 }
-telLeden();
+telAttesten();
 
-// Wie staat op kop
-function kop(lijst, leeg) {
-  const hoogste = Math.max(...lijst.map((p) => p.aantal));
-  const eersten = lijst.filter((p) => p.aantal === hoogste);
-  if (hoogste === 0) return leeg;
-  return eersten.length === 1 ? eersten[0].naam : "Gelijke stand";
-}
-
-// Loopwedstrijd
-const ploegen = ["De Sprinters", "Team Turbo", "Slakkengang"].map((naam) => {
+// Magazijn: onder het minimum moet je bijbestellen, op nul vul je aan
+const artikels = [["Europalletten", 12, 9], ["Rekfolie", 8, 4], ["Dozen", 10, 5]].map(([naam, vol, aantal]) => {
   const knop = document.createElement("button");
   knop.type = "button";
   knop.className = "runner";
   const label = document.createElement("span");
   label.textContent = naam;
   const teller = document.createElement("span");
-  teller.textContent = "0 rondes";
   knop.append(label, teller);
-  $("loop-lijst").append(knop);
-  const ploeg = { naam, aantal: 0, knop };
+  $("stock-lijst").append(knop);
+  const artikel = { naam, vol, aantal, knop, teller };
   knop.addEventListener("click", () => {
-    ploeg.aantal++;
-    teller.textContent = ploeg.aantal === 1 ? "1 ronde" : `${ploeg.aantal} rondes`;
-    const max = Math.max(5, ...ploegen.map((p) => p.aantal));
-    ploegen.forEach((p) => p.knop.style.setProperty("--deel", `${(p.aantal / max) * 100}%`));
-    $("loop-kop").textContent = kop(ploegen, "Nog niemand");
+    artikel.aantal = artikel.aantal === 0 ? vol : artikel.aantal - 1;
+    toonStock();
   });
-  return ploeg;
+  return artikel;
 });
+function toonStock() {
+  artikels.forEach((a) => {
+    a.teller.textContent = a.aantal === 0 ? "Op, tik om aan te vullen" : a.aantal;
+    a.knop.style.setProperty("--deel", `${(a.aantal / a.vol) * 100}%`);
+  });
+  const laag = artikels.filter((a) => a.aantal <= 3);
+  $("stock-bestel").textContent = laag.length === 0 ? "Niets" : laag.length === 1 ? laag[0].naam : `${laag.length} artikels`;
+}
+toonStock();
 
 // Contact: opent het mailprogramma, er gaat niets naar een server
 const adres = "quinten.dobbelaere@gmail.com";
