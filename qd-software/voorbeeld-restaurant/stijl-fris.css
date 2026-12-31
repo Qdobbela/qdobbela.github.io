@@ -1,0 +1,37 @@
+/* Fris: wit, zeeblauw en tomaatrood, foto naast de tekst en de kaart in kolommen */
+@font-face{font-family:"IBM Plex Sans";src:url(../fonts/ibm-plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
+:root{--rond:2rem}
+#gast,#zaak{--bg:#fff;--inkt:#0e2a47;--grijs:#4f647a;--lijn:#c4d5e4;--acc:#cf2f16;--accinkt:#fff;--veld:#fff}
+.book,.beheer{--bg:#cfe8f7;--inkt:#0e2a47;--grijs:#435a71;--lijn:#9fc3da;--acc:#b92a13;--accinkt:#fff;--veld:#fff}
+main{font-family:"IBM Plex Sans",system-ui,sans-serif}
+main :is(h1,h2,h3,h4){font-stretch:100%;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+main h3{font-size:clamp(1.5rem,2.4vw,1.9rem)}
+main h2{font-size:clamp(2.3rem,5vw,4rem)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr}
+.cover{order:2;height:min(calc(100vh - 7rem),46rem);min-height:32rem;object-position:42% 60%;border-radius:0 0 0 6rem}
+.hero-tekst{width:auto;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.25rem;padding:2rem clamp(1.5rem,4vw,4rem) 2rem max(1.25rem,calc((100vw - 72rem)/2))}
+.hero h1{font-size:clamp(3.4rem,7.4vw,7rem);line-height:.95;letter-spacing:-.055em;margin:0}
+.menu-grid{grid-template-columns:1fr;gap:4rem}
+#kaart{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.groep+.groep{margin-top:0}
+.beheer .groep+.groep{margin-top:2.5rem}
+.lijst h3{padding-bottom:.75rem}
+.lijst li{padding:.9rem 0}
+.fotos{grid-template-columns:repeat(3,1fr)}
+.fotos img,.fotos img:first-child{height:clamp(14rem,26vw,21rem)}
+input,select{border-radius:1rem}
+.people button{min-width:3.4rem}
+.days button{border-radius:1.25rem}
+.day{border-top-width:1px}
+.visit.new{border-radius:1.25rem}
+.new-tag{border-radius:1rem;padding-inline:.7rem}
+@media (max-width:56rem){
+  .hero{display:block}
+  .cover{height:22rem;min-height:0;border-radius:0 0 0 4rem}
+  .hero-tekst{padding:2rem 1.25rem 1rem}
+  .hero .button{margin-top:0}
+  #kaart{grid-template-columns:1fr}
+}
+@media (max-width:42rem){
+  .fotos{grid-template-columns:1fr}
+}

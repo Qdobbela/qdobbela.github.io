@@ -1,0 +1,47 @@
+/* Chic: wit en flessengroen, schreefletters, alles gecentreerd zoals op een gedrukte kaart */
+@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--rond:0}
+#gast,#zaak{--bg:#fff;--inkt:#12382b;--grijs:#4f685d;--lijn:#bccdc3;--acc:#12382b;--accinkt:#fff;--veld:#fff}
+.menu{--bg:#12382b;--inkt:#fff;--grijs:#bdd3c7;--lijn:#3c6353;--acc:#f0c9b0;--accinkt:#12382b}
+.book,.beheer{--bg:#e3ece4;--inkt:#12382b;--grijs:#4a6257;--lijn:#a9c0b1;--acc:#12382b;--accinkt:#fff;--veld:#fff}
+.beheer .groep+.groep{padding-top:0;border:0}
+main{font-family:"Source Serif 4",Georgia,serif}
+main :is(h1,h2,h3,h4){font-stretch:100%;font-weight:400;letter-spacing:-.02em;line-height:1.1}
+main .button:hover{background:#7a3a22;color:#fff}
+.hero{display:flex;flex-direction:column}
+.hero-tekst{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;padding-block:clamp(2.5rem,6vw,4.5rem)}
+.hero h1{font-size:clamp(3.2rem,10vw,8rem);line-height:1;letter-spacing:-.035em;margin:0}
+.hero .button{margin-top:.75rem;align-self:center}
+.cover{order:2;height:min(70vh,44rem)}
+.menu-grid{display:block}
+.lijst{max-width:42rem;margin-inline:auto;text-align:center}
+.lijst h3{margin-bottom:1rem}
+.lijst li{flex-direction:column;align-items:center;gap:.25rem;border:0;padding:.85rem 0}
+.lijst h4{font-weight:600;font-size:1.35rem}
+.prijs{font-weight:400}
+.lijst .groep+.groep{margin-top:3rem;padding-top:3rem;border-top:1px solid var(--lijn)}
+.fotos{grid-template-columns:repeat(3,1fr);margin-top:clamp(3.5rem,7vw,6rem)}
+.fotos img,.fotos img:first-child{height:clamp(16rem,34vw,27rem)}
+.book-grid{grid-template-columns:1fr;width:min(100% - 2.5rem,44rem)}
+.book h2,.office h1,.beheer h2,.beheer .lead,.melding,.done{text-align:center}
+#boek,.done{background:var(--wit);padding:clamp(1.25rem,5vw,3.5rem)}
+.people,.slots,.days{display:grid;grid-template-columns:repeat(3,1fr)}
+.people{grid-template-columns:repeat(8,1fr)}
+.people button,.days button,.slots button{border-width:1px;min-width:0;text-align:center;font-weight:600}
+input,select{border-width:1px}
+#boek>input{max-width:none}
+#boek>.button{width:100%}
+.done .actions{justify-content:center}
+.office .wrap{width:min(100% - 2.5rem,56rem)}
+.day{grid-template-columns:1fr;border-top:0;padding-bottom:2.5rem}
+.day-kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.5rem;border-bottom:1px solid var(--inkt);padding-bottom:.6rem}
+.visit time{font-weight:400;font-size:1.5rem}
+.new-tag{background:#f0c9b0;color:#12382b}
+.nota{font-weight:600}
+.small{border-width:1px;font-weight:600}
+@media (max-width:42rem){
+  .fotos{grid-template-columns:1fr}
+  .cover{height:24rem}
+  .people{grid-template-columns:repeat(4,1fr)}
+  .days{grid-template-columns:repeat(2,1fr)}
+}

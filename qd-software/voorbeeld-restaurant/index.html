@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voorbeeld voor een restaurant, QD SOFTWARE</title>
+<meta name="description" content="Een werkend voorbeeld: gasten reserveren zelf een tafel, en het restaurant past zelf de menukaart aan.">
+<link rel="canonical" href="https://qdobbela.github.io/qd-software/voorbeeld-restaurant/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Een werkend voorbeeld voor een restaurant">
+<meta property="og:description" content="Gasten reserveren zelf een tafel. Jij past zelf je menukaart aan.">
+<meta property="og:url" content="https://qdobbela.github.io/qd-software/voorbeeld-restaurant/">
+<meta property="og:image" content="https://qdobbela.github.io/qd-software/voorbeeld-restaurant/img/tafel.webp">
+<meta name="theme-color" content="#32123f">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script src="stijlen.js?v=1"></script>
+<script src="script.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="notice"><p class="wrap"><a href="../">QD SOFTWARE</a> Voorbeeld met verzonnen gegevens, niet voor een klant gemaakt.</p></div>
+<div class="bar">
+  <div class="wrap bar-in">
+    <div class="styles" id="stijlen" role="group" aria-label="Kies een stijl">
+      <button type="button" data-stijl="gezellig" aria-pressed="true">Gezellig</button>
+      <button type="button" data-stijl="fris" aria-pressed="false">Fris</button>
+      <button type="button" data-stijl="chic" aria-pressed="false">Chic</button>
+    </div>
+    <div class="switch" role="tablist" aria-label="Kies wie je bent">
+      <button role="tab" id="t-gast" aria-controls="gast" aria-selected="true">Wat je gast ziet</button>
+      <button role="tab" id="t-zaak" aria-controls="zaak" aria-selected="false" tabindex="-1">Wat jij ziet<span class="badge" id="badge" hidden></span></button>
+    </div>
+  </div>
+</div>
+
+<main id="inhoud">
+<div id="gast" role="tabpanel" aria-labelledby="t-gast">
+  <section class="hero">
+    <img class="cover" src="img/tafel.webp" width="1800" height="1352" alt="Houten tafel met macaroni uit de oven, een burger en een glas in de hand van een gast">
+    <div class="hero-tekst">
+      <h1>Bistro Pladijs</h1>
+      <p class="lead">Vis van de dag, mosselen uit de pan en macaroni zoals bij je grootmoeder.</p>
+      <p>Open van woensdag tot zondag, vanaf 18&nbsp;uur.</p>
+      <a class="button" href="#reserveer">Reserveer een tafel</a>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap menu-grid">
+      <div class="lijst">
+        <h2>De kaart</h2>
+        <div id="kaart"></div>
+      </div>
+      <div class="fotos">
+        <img src="img/pan.webp" loading="lazy" width="1200" height="800" alt="Mosselen vliegen op uit een hete pan">
+        <img src="img/framboos.webp" loading="lazy" width="1200" height="800" alt="Bavarois van framboos met verse frambozen en crumble">
+        <img src="img/saus.webp" loading="lazy" width="1200" height="673" alt="Vanillesaus wordt over een warm cakeje gegoten">
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="reserveer">
+    <div class="wrap book-grid">
+      <h2>Wanneer kom je eten?</h2>
+      <form id="boek" novalidate>
+        <fieldset>
+          <legend>Met hoeveel kom je?</legend>
+          <div class="people" id="personen"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Kies een dag</legend>
+          <div class="days" id="dagen"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Kies een uur</legend>
+          <div class="slots" id="uren"></div>
+          <p class="error" id="uur-fout" role="alert"></p>
+        </fieldset>
+        <label for="naam">Je naam</label>
+        <input id="naam" autocomplete="name" aria-describedby="naam-fout">
+        <p class="error" id="naam-fout" role="alert"></p>
+        <label for="gsm">Je gsm-nummer</label>
+        <input id="gsm" type="tel" autocomplete="tel" aria-describedby="gsm-fout">
+        <p class="error" id="gsm-fout" role="alert"></p>
+        <label for="nota">Allergie of wens <span>(niet verplicht)</span></label>
+        <input id="nota" maxlength="120" autocomplete="off">
+        <button class="button" type="submit">Tafel reserveren</button>
+        <p class="hint">Dit is een voorbeeld. Wat je invult, blijft in je browser.</p>
+      </form>
+      <div class="done" id="klaar" hidden>
+        <h3 tabindex="-1" id="klaar-titel">Je tafel is gereserveerd</h3>
+        <p class="lead" id="klaar-tekst"></p>
+        <p>Het restaurant ziet je reservatie nu ook.</p>
+        <div class="actions">
+          <button class="button" type="button" id="naar-zaak">Bekijk wat het restaurant ziet</button>
+          <button class="small" type="button" id="agenda">Zet in je agenda</button>
+          <button class="small" type="button" id="annuleer">Annuleer de reservatie</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="zaak" role="tabpanel" aria-labelledby="t-zaak" hidden>
+  <section class="office">
+    <div class="wrap">
+      <h1 id="groet">Je reservaties</h1>
+      <div id="reservaties"></div>
+    </div>
+  </section>
+  <section class="beheer">
+    <div class="wrap beheer-in">
+      <h2>Pas je kaart aan</h2>
+      <p class="lead">Je gasten zien elke wijziging meteen.</p>
+      <p class="melding" id="melding" role="status"></p>
+      <div id="gerechten"></div>
+      <form id="nieuw" novalidate>
+        <h3>Zet een gerecht op de kaart</h3>
+        <div class="velden">
+          <div class="breed"><label for="g-naam">Naam</label><input id="g-naam" maxlength="60" autocomplete="off" aria-describedby="g-naam-fout"><p class="error" id="g-naam-fout" role="alert"></p></div>
+          <div class="breed"><label for="g-uitleg">Wat zit erin?</label><input id="g-uitleg" maxlength="90" autocomplete="off"></div>
+          <div><label for="g-groep">Soort</label><select id="g-groep"><option>Vooraf</option><option selected>Hoofdgerecht</option><option>Dessert</option></select></div>
+          <div><label for="g-prijs">Prijs in euro</label><input id="g-prijs" inputmode="decimal" autocomplete="off" aria-describedby="g-prijs-fout"><p class="error" id="g-prijs-fout" role="alert"></p></div>
+        </div>
+        <div class="actions">
+          <button class="button" type="submit">Zet op de kaart</button>
+          <button class="small" type="button" id="naar-kaart">Bekijk je kaart als gast</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Zoiets voor jouw zaak?</h2>
+    <p class="lead">Dit is een voorbeeld. Jouw demo maak ik op maat van hoe jij werkt, in jouw huisstijl. En die is gratis.</p>
+    <a class="button" href="../#contact">Vraag je demo</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Foto's van Eaters Collective, Margo Brodowicz, Mantra Media en Pablo Merchán Montes (CC0).</p>
+    <p><a href="../">QD SOFTWARE</a> <a href="../privacy.html">Privacy</a> <button class="link" type="button" id="reset">Begin opnieuw</button></p>
+  </div>
+</footer>
+</body>
+</html>

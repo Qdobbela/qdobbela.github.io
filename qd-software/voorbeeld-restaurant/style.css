@@ -1,0 +1,166 @@
+@font-face{font-family:"Mona Sans";src:url(../fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--wit:#fff;--geel:#ffc72c;--aubergine:#32123f;--rond:.6rem}
+/* Gezellig: donker wijnrood met abrikoos. De gast begint donker, het formulier en de zaak zijn licht */
+#gast{--bg:#3d0f1c;--inkt:#ffe9dc;--grijs:#e6bdb2;--lijn:#7d4250;--acc:#ffab6b;--accinkt:#3d0f1c;--veld:#3d0f1c}
+.book,#zaak{--bg:#ffdfcb;--inkt:#3d0f1c;--grijs:#74424c;--lijn:#d9a999;--acc:#8c1f3a;--accinkt:#fff;--veld:#fff}
+#zaak{--bg:#fff}
+.beheer{--bg:#ffeadd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.55 "Mona Sans",system-ui,sans-serif;color:#32123f;background:#fff}
+main section{background:var(--bg);color:var(--inkt)}
+h1,h2,h3,h4{font-weight:800;font-stretch:75%;line-height:1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.6rem,6vw,4.75rem)}
+h3{font-size:clamp(1.7rem,3vw,2.3rem)}
+p{margin:0 0 1rem}
+a{color:inherit;text-underline-offset:.2em}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none;margin:0;padding:0}
+fieldset{border:0;margin:0 0 1.75rem;padding:0;min-width:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+main :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,72rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;background:var(--wit);padding:.75rem 1rem;z-index:3}
+.skip:focus{left:1rem;top:1rem}
+.lead{font-size:1.3rem;line-height:1.4}
+.button{display:inline-block;background:var(--acc);color:var(--accinkt);border:0;padding:1rem 1.6rem;font-weight:700;text-decoration:none;border-radius:var(--rond)}
+main .button:hover{background:var(--inkt);color:var(--bg)}
+.small{background:none;border:2px solid currentColor;border-radius:var(--rond);padding:.55rem 1.1rem;font-weight:700;font-size:1rem}
+.small:hover{background:var(--inkt);border-color:var(--inkt);color:var(--bg)}
+.hint{color:var(--grijs);font-size:1rem;margin:1rem 0 0}
+.error{color:#a3230f;font-weight:700;font-size:1rem;margin:.35rem 0 0}
+.error:empty{display:none}
+
+.bar{background:var(--aubergine);color:var(--wit);position:sticky;top:0;z-index:2}
+.bar :focus-visible{outline-color:var(--geel)}
+.bar-in{display:flex;justify-content:space-between;align-items:center;gap:.5rem 2rem;padding-block:.6rem}
+.notice,.bar,.cta,footer{font-family:"Mona Sans",system-ui,sans-serif}
+.notice{background:var(--aubergine);color:var(--wit);font-size:1rem;line-height:1.35;padding:.7rem 0 .2rem}
+.notice p{margin-block:0}
+.notice :focus-visible{outline-color:var(--geel)}
+.notice a{font-weight:800;font-stretch:125%;text-decoration:none;color:var(--geel);margin-right:.75rem;white-space:nowrap}
+.switch,.styles{display:flex;flex:none;gap:.25rem}
+.styles button{background:none;border:0;border-bottom:3px solid transparent;color:#d9c6e4;padding:.6rem .15rem;margin-right:1.1rem;font-weight:700;font-size:1rem}
+.styles button:hover{color:var(--wit)}
+.styles [aria-pressed=true]{color:var(--wit);border-color:var(--geel)}
+.switch button{background:none;border:0;color:var(--wit);padding:.6rem 1rem;font-weight:700;font-size:1rem;border-radius:4px;white-space:nowrap}
+.switch button:hover{background:#4b2459}
+.switch [aria-selected=true],.switch [aria-selected=true]:hover{background:var(--geel);color:var(--aubergine)}
+.badge{display:inline-block;background:var(--geel);color:var(--aubergine);border-radius:99px;min-width:1.5rem;padding:0 .4rem;margin-left:.5rem;text-align:center}
+
+.cover{width:100%;height:min(52vh,38rem);object-fit:cover;object-position:50% 62%}
+.hero-tekst{width:min(100% - 2.5rem,72rem);margin-inline:auto;padding-block:clamp(1.75rem,4vw,3rem) clamp(1rem,3vw,2rem);display:grid;grid-template-columns:1fr auto;gap:.25rem 3rem;align-items:end}
+.hero h1{grid-column:1/-1;font-size:clamp(4.7rem,15.5vw,13rem);line-height:.86;letter-spacing:-.025em;color:var(--acc);margin-bottom:1.5rem}
+.hero p{margin:0;max-width:34rem}
+.hero .lead{grid-column:1}
+.hero .button{grid-column:2;grid-row:2/span 2}
+.menu{padding-block:clamp(4rem,8vw,7rem);scroll-margin-top:3rem}
+.menu-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem 5rem}
+.menu h2{margin-bottom:2.5rem}
+.groep+.groep{margin-top:2.75rem}
+.lijst h3{color:var(--acc);margin-bottom:.5rem}
+.lijst li{display:flex;justify-content:space-between;gap:1.5rem;padding:1rem 0;border-top:1px solid var(--lijn)}
+.lijst li>div{min-width:0;overflow-wrap:anywhere}
+.lijst h4{font-stretch:100%;font-weight:700;font-size:1.25rem;line-height:1.3;letter-spacing:0}
+.lijst li p{margin:0;color:var(--grijs)}
+.prijs{font-weight:700;font-size:1.25rem;line-height:1.3;white-space:nowrap}
+.uitverkocht h4{text-decoration:line-through;font-weight:400;color:var(--grijs)}
+.uitverkocht .prijs{font-size:1rem;line-height:1.6;color:var(--grijs)}
+.fotos{display:grid;gap:1.25rem;align-content:start}
+.fotos img{width:100%;height:clamp(16rem,25vw,21rem);object-fit:cover;border-radius:var(--rond)}
+.fotos img:first-child{height:clamp(18rem,36vw,30rem);object-position:75% 50%}
+.fotos img:nth-child(3){object-position:80% 50%}
+
+.book{padding-block:clamp(4rem,8vw,7rem);scroll-margin-top:3rem}
+.book-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem 4rem}
+.book-grid>*{min-width:0}
+legend,form label{font-weight:700;padding:0;margin-bottom:.6rem;display:block}
+label span{font-weight:400}
+.people,.days,.slots{display:flex;flex-wrap:wrap;gap:.6rem}
+.people button,.days button,.slots button{background:var(--veld);border:2px solid var(--lijn);border-radius:var(--rond);padding:.7rem 1.1rem;font-weight:700;line-height:1.25}
+.people button{min-width:3.1rem;padding-inline:.5rem}
+.days button{min-width:6.2rem;text-align:left}
+.days span{display:block;font-weight:400;font-size:1rem}
+.people button:hover,.days button:hover,.slots button:not(:disabled):hover{border-color:var(--acc)}
+.book [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accinkt)}
+.slots button:disabled{background:none;color:var(--grijs);text-decoration:line-through;font-weight:400;cursor:default}
+input,select{width:100%;display:block;border:2px solid var(--inkt);border-radius:var(--rond);background:var(--veld);padding:.8rem 1rem}
+select{height:3.55rem}
+#boek>input{max-width:28rem}
+input[aria-invalid=true]{border-color:#a3230f}
+#boek>label:not([for=naam]),form>.button{margin-top:1.25rem}
+.done h3{margin-bottom:1rem}
+.done h3:focus{outline:0}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.75rem}
+
+.office{padding-block:clamp(2.5rem,6vw,4.5rem) clamp(3rem,6vw,5rem)}
+.office h1{font-size:clamp(3rem,8vw,6rem);margin-bottom:2.25rem}
+.day{display:grid;grid-template-columns:1fr 2.6fr;gap:.5rem 3rem;border-top:3px solid var(--inkt);padding:1.25rem 0 2rem}
+.day h2{font-size:1.75rem}
+.day-kop p{margin:.35rem 0 0;color:var(--grijs)}
+.visit{display:grid;grid-template-columns:4.5rem 1fr auto;gap:.25rem 1rem;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--lijn)}
+.visit>div{min-width:0;overflow-wrap:anywhere}
+.visit time{font-weight:700;font-size:1.3rem}
+.visit p{margin:0}
+.where{color:var(--grijs);font-size:1rem}
+.nota{font-weight:700;font-size:1rem;color:var(--acc)}
+.visit.new{background:var(--acc);color:var(--accinkt);padding:1rem;margin-inline:-1rem;border:0}
+.visit.new :is(.where,.nota){color:inherit}
+.visit.new .small:hover{background:var(--accinkt);border-color:var(--accinkt);color:var(--acc)}
+.visit.new :focus-visible{outline-color:currentColor}
+.new-tag{background:var(--geel);color:var(--aubergine);font-weight:700;font-size:1rem;padding:.05rem .5rem;margin-left:.5rem}
+
+.beheer{padding-block:clamp(4rem,8vw,6rem)}
+.beheer-in{width:min(100% - 2.5rem,58rem)}
+.beheer .lead{margin:1rem 0 .5rem}
+.melding{min-height:1.75rem;font-weight:700;color:var(--acc);margin-bottom:1.25rem}
+.beheer .groep h3{margin-bottom:.75rem}
+.beheer li{display:grid;grid-template-columns:1fr auto 11.5rem auto;gap:.5rem 1.25rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--lijn)}
+.beheer li strong{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.is-op strong{text-decoration:line-through;font-weight:400}
+.bedrag{display:flex;align-items:center;gap:.4rem}
+.bedrag input{width:5.5rem;padding:.5rem .6rem;text-align:right}
+.beheer .link{font-size:1rem}
+#nieuw{background:var(--veld);padding:clamp(1.25rem,3vw,2.25rem);margin-top:3rem;border-radius:var(--rond)}
+.velden{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem}
+.velden>*{min-width:0}
+
+.cta{background:var(--geel);color:var(--aubergine);padding-block:clamp(4rem,8vw,6rem)}
+.cta h2{font-family:inherit;letter-spacing:-.015em;text-align:left;font-weight:800;font-stretch:115%}
+.cta .lead{max-width:36rem;margin:1.25rem 0 1.75rem}
+.cta .button{color:#fff;background:var(--aubergine);border-radius:4px;font-weight:800}
+.cta .button:hover{background:#4b2459}
+footer{background:var(--aubergine);color:var(--wit);padding-block:1.75rem;font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 3rem}
+footer p{margin:0;max-width:44rem}
+footer p:last-child{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:baseline}
+footer :focus-visible,.cta :focus-visible{outline-color:var(--geel)}
+.cta :focus-visible{outline-color:var(--aubergine)}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em}
+
+@media (max-width:56rem){
+  .bar-in{flex-direction:column;align-items:stretch;gap:.35rem;padding-block:.3rem .5rem}
+  .switch button{flex:1}
+  .styles{justify-content:space-between}
+  .styles button{margin:0;padding-block:.65rem .45rem}
+  .menu-grid,.book-grid,.day,.hero-tekst{grid-template-columns:1fr}
+  .hero .button{grid-column:1;grid-row:auto;justify-self:start;margin-top:1.25rem}
+  .menu,.book{scroll-margin-top:5rem}
+}
+@media (max-width:42rem){
+  .notice{font-size:.95rem}
+  .notice a{display:block}
+  .cover{height:22rem}
+  .people{display:grid;grid-template-columns:repeat(4,1fr)}
+  .days{display:grid;grid-template-columns:repeat(2,1fr)}
+  .days button{min-width:0;padding-inline:.8rem}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr)}
+  .visit{grid-template-columns:4.5rem 1fr}
+  .visit .small{grid-column:2;justify-self:start;margin-top:.4rem}
+  .beheer li{grid-template-columns:1fr auto;padding:1rem 0}
+  .beheer li .small{justify-self:start}
+  .velden{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
