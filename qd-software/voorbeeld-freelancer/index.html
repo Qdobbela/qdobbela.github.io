@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voorbeeld voor een freelancer, QD SOFTWARE</title>
+<meta name="description" content="Een werkend voorbeeld: een klant vraagt een offerte aan en keurt ze online goed. De freelancer houdt offertes en uren bij op één plek.">
+<link rel="canonical" href="https://qdobbela.github.io/qd-software/voorbeeld-freelancer/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Een werkend voorbeeld voor een freelancer">
+<meta property="og:description" content="Je klant vraagt een offerte aan en keurt ze online goed. Jij houdt je uren bij op dezelfde plek.">
+<meta property="og:url" content="https://qdobbela.github.io/qd-software/voorbeeld-freelancer/">
+<meta property="og:image" content="https://qdobbela.github.io/qd-software/voorbeeld-freelancer/img/naaister.webp">
+<meta name="theme-color" content="#32123f">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script src="stijlen.js?v=1"></script>
+<script src="script.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="notice"><p class="wrap"><a href="../">QD SOFTWARE</a> Voorbeeld met verzonnen gegevens, niet voor een klant gemaakt.</p></div>
+<div class="bar">
+  <div class="wrap bar-in">
+    <div class="styles" id="stijlen" role="group" aria-label="Kies een stijl">
+      <button type="button" data-stijl="fel" aria-pressed="true">Fel</button>
+      <button type="button" data-stijl="donker" aria-pressed="false">Donker</button>
+      <button type="button" data-stijl="rustig" aria-pressed="false">Rustig</button>
+    </div>
+    <div class="switch" role="tablist" aria-label="Kies wie je bent">
+      <button role="tab" id="t-klant" aria-controls="klant" aria-selected="true">Wat je klant ziet<span class="badge" id="badge-klant" hidden>1</span></button>
+      <button role="tab" id="t-zelf" aria-controls="zelf" aria-selected="false" tabindex="-1">Wat jij ziet<span class="badge" id="badge-zelf" hidden>1</span></button>
+    </div>
+  </div>
+</div>
+
+<main id="inhoud">
+<div id="klant" role="tabpanel" aria-labelledby="t-klant">
+  <section class="hero">
+    <div class="hero-foto">
+      <img class="f-naaister" src="img/naaister.webp" width="1800" height="1200" alt="Een naaister kiest een speld, met felroze stof op tafel">
+      <img class="f-pottenbakker" src="img/pottenbakker.webp" loading="lazy" width="1800" height="1200" alt="Twee handen vormen klei op een draaischijf">
+      <img class="f-klompenmaker" src="img/klompenmaker.webp" loading="lazy" width="1100" height="1649" alt="Handen snijden het hout van een blauwe klomp bij">
+    </div>
+    <div class="hero-tekst">
+      <h1>Ik fotografeer mensen aan het werk</h1>
+      <p class="lead">Juna Valcke, freelance fotograaf in Gent. Ik kom langs in je atelier, werkplaats of winkel.</p>
+      <a class="button" href="#offerte">Vraag een offerte</a>
+    </div>
+  </section>
+
+  <section class="werk" id="werk">
+    <h2>Uit mijn werk</h2>
+    <div class="galerij">
+      <figure class="g-garagist"><img src="img/garagist.webp" loading="lazy" width="1800" height="1200" alt="Een man in een rode trui werkt geknield aan een oude auto"><figcaption>Garagist</figcaption></figure>
+      <figure class="g-klompenmaker"><img src="img/klompenmaker.webp" loading="lazy" width="1100" height="1649" alt="Handen snijden het hout van een blauwe klomp bij"><figcaption>Klompenmaker</figcaption></figure>
+      <figure class="g-pottenbakker"><img src="img/pottenbakker.webp" loading="lazy" width="1800" height="1200" alt="Twee handen vormen klei op een draaischijf"><figcaption>Pottenbakker</figcaption></figure>
+      <figure class="g-naaister"><img src="img/naaister.webp" loading="lazy" width="1800" height="1200" alt="Een naaister kiest een speld, met felroze stof op tafel"><figcaption>Naaister</figcaption></figure>
+      <figure class="g-meubelmaker"><img src="img/meubelmaker.webp" loading="lazy" width="1400" height="935" alt="Een meubelmaker voelt met de hand over een houten plank"><figcaption>Meubelmaker</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="vraag" id="offerte">
+    <div class="wrap vraag-grid">
+      <h2 id="vraag-titel" tabindex="-1">Wat mag ik fotograferen?</h2>
+      <form id="aanvraag" novalidate>
+        <fieldset>
+          <legend>Kies wat het best past</legend>
+          <div class="keuzes" id="types"></div>
+          <p class="error" id="type-fout" role="alert"></p>
+        </fieldset>
+        <fieldset>
+          <legend>Hoelang heb je me nodig?</legend>
+          <div class="keuzes" id="duren"></div>
+        </fieldset>
+        <label for="uitleg">Vertel er iets over <span>(niet verplicht)</span></label>
+        <textarea id="uitleg" rows="3" maxlength="300"></textarea>
+        <label for="naam">Je naam of je zaak</label>
+        <input id="naam" maxlength="60" autocomplete="organization" aria-describedby="naam-fout">
+        <p class="error" id="naam-fout" role="alert"></p>
+        <label for="mail">Je e-mailadres</label>
+        <input id="mail" type="email" maxlength="80" autocomplete="email" aria-describedby="mail-fout">
+        <p class="error" id="mail-fout" role="alert"></p>
+        <button class="button" type="submit">Vraag je offerte</button>
+        <p class="hint">Dit is een voorbeeld. Wat je invult, blijft in je browser.</p>
+      </form>
+      <div id="antwoord" hidden></div>
+    </div>
+  </section>
+</div>
+
+<div id="zelf" role="tabpanel" aria-labelledby="t-zelf" hidden>
+  <section class="kantoor">
+    <div class="wrap">
+      <h1 id="groet"></h1>
+      <p class="melding" id="melding" role="status"></p>
+      <ul id="klussen"></ul>
+    </div>
+  </section>
+  <section class="uren">
+    <div class="wrap">
+      <h2>Je uren</h2>
+      <p class="lead" id="uren-week"></p>
+      <div class="uren-grid">
+        <div id="lopend"></div>
+        <form id="noteer" novalidate>
+          <h3>Noteer je uren</h3>
+          <label for="u-klus">Voor wie?</label>
+          <select id="u-klus"></select>
+          <div class="velden">
+            <div><label for="u-dag">Dag</label><input id="u-dag" type="date" aria-describedby="u-dag-fout"></div>
+            <div><label for="u-uren">Aantal uren</label><input id="u-uren" inputmode="decimal" autocomplete="off" aria-describedby="u-uren-fout"></div>
+          </div>
+          <p class="error" id="u-dag-fout" role="alert"></p>
+          <p class="error" id="u-uren-fout" role="alert"></p>
+          <label for="u-wat">Wat deed je? <span>(niet verplicht)</span></label>
+          <input id="u-wat" maxlength="60" autocomplete="off">
+          <button class="button" type="submit">Noteer</button>
+          <p class="melding" id="uren-melding" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Zoiets voor jouw zaak?</h2>
+    <p class="lead">Dit is een voorbeeld. Jouw demo maak ik op maat van hoe jij werkt, in jouw huisstijl. En die is gratis.</p>
+    <a class="button" href="../#contact">Vraag je demo</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Foto's van Kris Atomic, Jared Sluyter, Ian Schneider, Igor Ovsyannykov en Raoul Ortega (CC0).</p>
+    <p><a href="../">QD SOFTWARE</a> <a href="../privacy.html">Privacy</a> <button class="link" type="button" id="reset">Begin opnieuw</button></p>
+  </div>
+</footer>
+</body>
+</html>

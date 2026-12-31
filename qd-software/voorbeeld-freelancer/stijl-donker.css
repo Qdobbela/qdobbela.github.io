@@ -1,0 +1,31 @@
+/* Donker: bijna zwart met het blauw van de klomp, foto's over het hele scherm en naast elkaar */
+@font-face{font-family:"IBM Plex Sans";src:url(../fonts/ibm-plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
+main,.hero,.vraag,.uren{--bg:#14181a;--inkt:#f2f5f5;--grijs:#b3bfc3;--lijn:#46545a;--acc:#7fcfe4;--accinkt:#10181b;--veld:#14181a;--fout:#ff9d8a;--paneel:#222a2d}
+.vraag,.uren{--bg:#222a2d}
+main{font-family:"IBM Plex Sans",system-ui,sans-serif;color-scheme:dark}
+main :is(h1,h2,h3,h4){font-stretch:100%;font-weight:500;letter-spacing:-.03em;line-height:1.06}
+.hero{display:grid;grid-template-columns:1fr;min-height:min(calc(100vh - 7rem),52rem)}
+.hero-foto,.hero-tekst{grid-area:1/1}
+.hero-foto .f-naaister,.g-pottenbakker{display:none}
+.hero-foto .f-pottenbakker,.g-naaister{display:block}
+.hero-foto .f-pottenbakker{object-position:50% 40%}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(#14181a4d,#14181a99 35%,#14181ae6 72%,#14181a)}
+.hero-tekst{order:0;position:relative;justify-content:flex-end;padding-bottom:3rem;gap:1.1rem}
+.hero h1{max-width:14ch;font-size:clamp(3rem,7vw,6.2rem)}
+.werk h2{width:min(100% - 2.5rem,72rem)}
+.galerij{display:flex;width:100%;overflow-x:auto;gap:1rem;padding:0 max(1.25rem,calc((100vw - 72rem)/2)) 1.25rem;scroll-snap-type:x proximity;scroll-padding-left:max(1.25rem,calc((100vw - 72rem)/2));scrollbar-color:var(--acc) var(--bg)}
+.galerij figure{flex:none;scroll-snap-align:start}
+.galerij figure img,.g-klompenmaker img{width:auto;max-width:none;height:min(66vh,34rem);max-height:none}
+figcaption{font-weight:400;color:var(--grijs)}
+input,select,textarea{border-width:1px;border-color:var(--grijs)}
+.keuzes button{border-width:1px;font-weight:500}
+.balk{height:.6rem;background:#46545a}
+.klus{border-top:1px solid var(--lijn)}
+.uitklap .blad{border:0}
+@media (max-width:56rem){
+  .hero{display:grid;min-height:34rem}
+  .hero-foto{height:auto}
+  .hero-tekst{padding:2rem 1.25rem}
+}
+@media (max-width:42rem){.galerij figure img,.g-klompenmaker img{height:20rem;aspect-ratio:auto}}
+@media print{main{color-scheme:light}}
