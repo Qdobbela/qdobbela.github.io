@@ -116,7 +116,10 @@ function tekenKaart() {
       if (x.uitleg) tekst.append(el("p", "", x.uitleg));
       return el("li", x.op ? "uitverkocht" : "", tekst, el("span", "prijs", x.op ? "Vandaag op" : euro(x.prijs)));
     });
-    return rijen.length ? el("div", "groep", el("h3", "", TITEL[g]), el("ul", "", ...rijen)) : "";
+    if (!rijen.length) return "";
+    const groep = el("div", "groep", el("h3", "", TITEL[g]), el("ul", "", ...rijen));
+    groep.dataset.groep = g;
+    return groep;
   }));
 }
 
